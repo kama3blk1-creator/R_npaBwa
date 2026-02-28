@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>R_npaBwa Military Widget</title>
+<style>
+body {
+    margin: 0;
+    background: transparent;
+    font-family: 'Courier New', monospace;
+}
+
+.container {
+    width: 420px;
+    padding: 20px;
+    background: rgba(0, 20, 0, 0.85);
+    border: 2px solid #00ff00;
+    box-shadow: 0 0 20px #00ff00;
+    color: #00ff00;
+    position: relative;
+    overflow: hidden;
+}
+
+.scanline {
+    position: absolute;
+    width: 100%;
+    height: 4px;
+    background: rgba(0,255,0,0.4);
+    animation: scan 4s linear infinite;
+}
+
+@keyframes scan {
+    0% { top: -10px; }
+    100% { top: 100%; }
+}
+
+.title {
+    font-size: 26px;
+    font-weight: bold;
+    text-shadow: 0 0 10px #00ff00;
+}
+
+.subtitle {
+    font-size: 14px;
+    margin-top: 5px;
+    opacity: 0.8;
+}
+
+.alert {
+    margin-top: 15px;
+    padding: 10px;
+    border: 1px solid #00ff00;
+    background: rgba(0, 50, 0, 0.6);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 5px #00ff00; }
+    50% { box-shadow: 0 0 20px #00ff00; }
+    100% { box-shadow: 0 0 5px #00ff00; }
+}
+
+.status {
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+.blink {
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0; }
+}
+
+.siren {
+    display: none;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="scanline"></div>
+
+    <div class="title">R_npaBwa</div>
+    <div class="subtitle">TACTICAL LIVE STREAM</div>
+
+    <div class="alert">
+        ⚠ ДОНОР ОБНАРУЖЕН
+        <div id="donorName">Ожидание...</div>
+    </div>
+
+    <div class="status">
+        STATUS: <span class="blink">ONLINE</span><br>
+        MODE: COMBAT STREAM<br>
+        SIGNAL: STABLE
+    </div>
+</div>
+
+<audio id="alertSound" class="siren">
+    <source src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg" type="audio/ogg">
+</audio>
+
+<script>
+function newDonation(name) {
+    document.getElementById("donorName").innerText = name + " ПОДДЕРЖАЛ ОТРЯД!";
+    document.getElementById("alertSound").play();
+}
+
+// Тестовое срабатывание через 5 секунд
+setTimeout(() => {
+    newDonation("TEST_USER");
+}, 5000);
+</script>
+
+</body>
+</html>
